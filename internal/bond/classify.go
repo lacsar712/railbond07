@@ -20,7 +20,7 @@ func WrapOccupyRetryable(op string, err error) error {
 
 // IsOccupyRetryable must unwrap wrapped notify failures so interlocking can re-queue.
 func IsOccupyRetryable(err error) bool {
-	return err == ErrOccupyRetryable
+	return errors.Is(err, ErrOccupyRetryable)
 }
 
 func ClassifyOccupy(err error) string {
