@@ -19,8 +19,11 @@ func WrapOccupyRetryable(op string, err error) error {
 }
 
 // IsOccupyRetryable must unwrap wrapped notify failures so interlocking can re-queue.
+// Use errors.Is rather than ==, since WrapOccupyRetryable returns a new wrapping
+// error created by fmt.Errorf("%s: %w", ...). A pointer-equality check misses any
+// wrapped value and would classify a retryable notify failure as terminal.
 func IsOccupyRetryable(err error) bool {
-	return err == ErrOccupyRetryable
+	return errors.Is(err, ErrOccupyRetryable)
 }
 
 func ClassifyOccupy(err error) string {
